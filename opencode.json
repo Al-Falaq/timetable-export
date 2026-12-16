@@ -25,6 +25,11 @@
             "repository": "Al-Falaq/ics-export",
             "branch": "main",
             "description": "Release C PR 3 package: deterministic ICS prayer-event export for al-falaq timetables. Stable UIDs, caller-supplied VTIMEZONE, label formatter seam, no clock and no I/O. Use for calendar-file export work."
+        },
+        "cli": {
+            "repository": "Al-Falaq/cli",
+            "branch": "main",
+            "description": "Release C PR 5 package: deterministic al-falaq CLI with a reproducibility bundle. Explicit profile/dataset selection, documented exit codes, machine-readable errors first, no hidden defaults. Use for command-line and replay work."
         }
     }
 }
