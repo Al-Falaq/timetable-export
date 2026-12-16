@@ -1,0 +1,64 @@
+{
+    "name": "al-falaq/timetable-export",
+    "description": "Deterministic CSV/JSON timetable export over al-falaq P1.6 schemas.",
+    "keywords": ["islam", "prayer-times", "csv", "json", "export", "al-falaq"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Al-Falaq maintainers",
+            "homepage": "https://github.com/Al-Falaq"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "al-falaq/al-falaq": "^0.6.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "suggest": {
+        "al-falaq/locale": "Optional project-authored FormatsLabels implementation for the human summary column."
+    },
+    "autoload": {
+        "psr-4": {
+            "AlFalaq\\Export\\Tabular\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "tests/",
+            "tools/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlFalaq\\Export\\Tabular\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "lint": "find src tests tools -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G --no-progress",
+        "test": "phpunit",
+        "test-unit": "phpunit --no-coverage",
+        "fixtures": "php tools/validate_fixtures.php",
+        "validate:strict": "composer validate --strict --no-check-publish",
+        "ci": [
+            "@validate:strict",
+            "@lint",
+            "@cs",
+            "@stan",
+            "@fixtures",
+            "@test"
+        ]
+    }
+}
