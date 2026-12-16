@@ -62,11 +62,11 @@ final class JsonWriterTest extends TestCase
             }
 
             /**
-             * @return list<array<string, mixed>>
+             * @return array<string, mixed>
              */
             public function toArray(): array
             {
-                return [[
+                return [
                     'date' => '2025-03-01',
                     'coordinates' => ['latitude' => 78.0, 'longitude' => 15.0],
                     'outcome' => null,
@@ -74,14 +74,13 @@ final class JsonWriterTest extends TestCase
                         'exception' => 'AlFalaq\\AlFalaq\\Prayer\\Exceptions\\UndefinedScheduleException',
                         'polar_rule' => 'nearest_latitude',
                     ],
-                ]];
+                ];
             }
         };
 
         $decoded = self::decode(JsonWriter::default()->writePayload($failure));
 
-        $data = self::asList($decoded['data']);
-        $row = self::asArray($data[0]);
+        $row = self::asArray($decoded['data']);
         $failureFact = self::asArray($row['failure']);
 
         self::assertSame('alfalaq.batch.row', $decoded['schema']);

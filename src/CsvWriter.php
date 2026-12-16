@@ -6,7 +6,7 @@ namespace AlFalaq\Export\Tabular;
 
 use AlFalaq\AlFalaq\Prayer\ValueObjects\PrayerCalculationOutcome;
 use AlFalaq\AlFalaq\SharedKernel\Contracts\FormatsLabels;
-use AlFalaq\AlFalaq\SharedKernel\ValueObjects\CivilDate;
+use AlFalaq\AlFalaq\SharedKernel\Exceptions\ValidationException;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\LocalDateContext;
 
 /**
@@ -47,25 +47,34 @@ final class CsvWriter
     /**
      * Render one row per prayer in each outcome, in schedule order.
      *
-     * @param CivilDate $date Civil date the outcomes were computed for.
+     * Each row's date comes from that outcome's own metadata, so a multi-day
+     * list cannot mislabel later days with the first day's date.
+     *
      * @param list<PrayerCalculationOutcome> $outcomes One per day, in order.
      * @param LocalDateContext|null $context Optional caller civil-time context for `display_zone`.
      * @return string Deterministic LF-terminated CSV text.
+     * @throws ValidationException When an outcome has no usable requested date.
      */
-    public function write(CivilDate $date, array $outcomes, ?LocalDateContext $context = null): string
+    public function write(array $outcomes, ?LocalDateContext $context = null): string
     {
         $lines = [self::HEADER];
 
         foreach ($outcomes as $outcome) {
             $meta = $outcome->toArray()['metadata'];
 
-            /** @var array{status: string, warnings: list<array{code: string}>, sources: list<array{id: string}>} $meta */
+            /** @var array{status: string, warnings: list<array{code: string}>, sources: list<array{id: string}>, input: array{date: string}} $meta */
+            $date = $meta['input']['date'] ?? null;
+
+            if (! is_string($date)) {
+                throw new ValidationException('CSV outcome metadata must carry its requested input date.');
+            }
+
             $warnings = implode(' ', array_column($meta['warnings'], 'code'));
             $sources = implode(' ', array_column($meta['sources'], 'id'));
 
             foreach ($outcome->result->toArray() as $prayer => $instant) {
                 $row = [
-                    $date->isoformat(),
+                    $date,
                     (string) $prayer,
                     (string) $instant,
                     'UTC',

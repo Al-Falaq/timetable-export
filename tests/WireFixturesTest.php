@@ -25,8 +25,8 @@ final class WireFixturesTest extends TestCase
         $valid = self::fixture('valid-failure.json');
         $invalid = self::fixture('invalid-status.json');
 
-        $validRow = self::asArray(self::asList($valid['data'])[0]);
-        $invalidRow = self::asArray(self::asList($invalid['data'])[0]);
+        $validRow = self::asArray($valid['data']);
+        $invalidRow = self::asArray($invalid['data']);
         $validFailure = self::asArray($validRow['failure']);
         $invalidFailure = self::asArray($invalidRow['failure']);
 

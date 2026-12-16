@@ -45,7 +45,10 @@ foreach ($files as $file) {
         exit(1);
     }
 
-    foreach ($doc['data'] as $row) {
+    // Timetable payloads are lists; a batch row payload is one object.
+    $rows = array_is_list($doc['data']) ? $doc['data'] : [$doc['data']];
+
+    foreach ($rows as $row) {
         if (! is_array($row)) {
             fwrite(STDERR, sprintf("%s: data row is not an object\n", basename($file)));
             exit(1);
@@ -58,7 +61,7 @@ foreach ($files as $file) {
         }
     }
 
-    $first = $doc['data'][0] ?? null;
+    $first = $rows[0] ?? null;
     $failure = is_array($first) && isset($first['failure']) && is_array($first['failure'])
         ? $first['failure']
         : null;

@@ -26,7 +26,7 @@ final class CsvWriterTest extends TestCase
         $context = LocalDateContext::fromZone('Asia/Kuala_Lumpur', $date);
 
         $csv = CsvWriter::default()->with(self::formatter('ar', static fn(string $key): string => 'ال' . $key))
-            ->write($date, [$outcome], $context);
+            ->write([$outcome], $context);
         $lines = explode("\n", trim($csv));
         $cells = explode(',', $lines[1]);
 
@@ -53,7 +53,7 @@ final class CsvWriterTest extends TestCase
         $date = CivilDate::fromYmd(2026, 12, 14);
         $context = LocalDateContext::fromZone('UTC', $date);
 
-        $csv = CsvWriter::default()->write($date, [self::outcome($date)], $context);
+        $csv = CsvWriter::default()->write([self::outcome($date)], $context);
         $lines = explode("\n", trim($csv));
         $cells = explode(',', $lines[1]);
 
@@ -68,11 +68,44 @@ final class CsvWriterTest extends TestCase
         $writer = CsvWriter::default()
             ->with(self::formatter('en', static fn(string $key): string => 'a,b"c'));
 
-        $first = $writer->write($date, [self::outcome($date)]);
-        $second = $writer->write($date, [self::outcome($date)]);
+        $first = $writer->write([self::outcome($date)]);
+        $second = $writer->write([self::outcome($date)]);
 
         self::assertSame($first, $second);
         self::assertStringContainsString('"a,b""c"', $first);
+    }
+
+    public function testEachOutcomeUsesItsOwnDateAcrossMultipleDays(): void
+    {
+        $outcomes = [
+            self::outcome(CivilDate::fromYmd(2026, 12, 14)),
+            self::outcome(CivilDate::fromYmd(2026, 12, 15)),
+        ];
+
+        $rows = explode("\n", trim(CsvWriter::default()->write($outcomes)));
+
+        self::assertCount(21, $rows);
+        self::assertSame('2026-12-14', explode(',', $rows[1])[0]);
+        self::assertSame('2026-12-15', explode(',', $rows[11])[0]);
+    }
+
+    public function testWarningAndProvenanceCellsCarryRealMetadataValues(): void
+    {
+        $outcome = PrayerTimesCalculator::default()->calculateWithMetadata(
+            Coordinates::fromDegrees(78.0, 15.0),
+            CivilDate::fromYmd(2025, 1, 15),
+            CalculationMethod::JAKIM->defaultParameters(),
+        );
+
+        $cells = explode(',', explode("\n", trim(CsvWriter::default()->write([$outcome])))[1]);
+
+        self::assertSame('2025-01-15', $cells[0]);
+        self::assertSame('fallback_applied', $cells[4]);
+        self::assertSame('polar_fallback_applied', $cells[5]);
+        self::assertSame(
+            'prayer.high-latitude.middle_of_night prayer.isha.angle prayer.maghrib.interval prayer.method.jakim prayer.polar.nearest_latitude solar.mean-meeus',
+            $cells[8],
+        );
     }
 
     /**

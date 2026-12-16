@@ -60,8 +60,19 @@ fact, and a `null` fact is never replaced by an empty string.
 ```php
 use AlFalaq\Export\Tabular\CsvWriter;
 
-$csv = CsvWriter::default()->write($date, [$outcome], $context);
+// Unlike the JSON example, CSV reads status/provenance from an outcome.
+$outcome = PrayerTimesCalculator::default()->calculateWithMetadata(
+    Coordinates::fromDegrees(3.1390, 101.6869),
+    $date,
+    CalculationMethod::JAKIM->defaultParameters(),
+);
+
+$csv = CsvWriter::default()->write([$outcome], $context);
+file_put_contents('timetable.csv', $csv); // I/O belongs to the caller.
 ```
+
+Each outcome supplies its own row date from its metadata, so a multi-day list
+of outcomes is labelled correctly without a separate date argument.
 
 The header is fixed and every row has the same 11 columns:
 
