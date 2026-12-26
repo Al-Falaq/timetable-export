@@ -4,7 +4,7 @@
 [![Latest Version](https://img.shields.io/packagist/v/al-falaq/timetable-export.svg)](https://packagist.org/packages/al-falaq/timetable-export)
 [![Total Downloads](https://img.shields.io/packagist/dt/al-falaq/timetable-export.svg)](https://packagist.org/packages/al-falaq/timetable-export)
 [![PHP Version](https://img.shields.io/packagist/php-v/al-falaq/timetable-export.svg)](https://www.php.net/)
-[![License](https://img.shields.io/packagist/l/al-falaq/timetable-export.svg)](LICENSE)
+[![License](https://img.shields.io/github/license/Al-Falaq/timetable-export.svg)](LICENSE)
 
 Deterministic CSV/JSON timetable export over
 [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq) P1.6 schemas.
