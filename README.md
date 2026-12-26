@@ -1,5 +1,10 @@
 # al-falaq/timetable-export
 
+[![CI](https://github.com/Al-Falaq/timetable-export/actions/workflows/ci.yml/badge.svg)](https://github.com/Al-Falaq/timetable-export/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-untagged-lightgrey.svg)](https://github.com/Al-Falaq/timetable-export/tags)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![License](https://img.shields.io/github/license/Al-Falaq/timetable-export.svg)](LICENSE)
+
 Deterministic CSV/JSON timetable export over
 [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq) P1.6 schemas.
 
