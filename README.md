@@ -20,7 +20,7 @@ caller computes the schedules and writes the returned string.
 composer require al-falaq/timetable-export
 ```
 
-Requires PHP 8.2+ and `al-falaq/al-falaq` on the `^0.6.0` line. The package
+Requires PHP 8.2+ and `al-falaq/al-falaq` on the `^0.8.0` line. The package
 declares its own SemVer (`0.1.0`) and the core range it supports; it does not
 change core behavior or add a core dependency.
 
